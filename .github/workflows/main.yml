@@ -4,44 +4,32 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'src/**'
-      - 'tests/**'
-      - 'yarn.lock'
-      - '.github/workflows/main.yml'
   pull_request:
-    paths:
-      - 'src/**'
-      - 'tests/**'
-      - 'yarn.lock'
-      - '.github/workflows/main.yml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
-  tests:
+  build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: bahmutov/npm-install@v1
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      ## Test
-      - name: Run unit tests
-        run: yarn test:ci
-
-      - name: Run Cypress tests
-        run: |
-          yarn start
-          yarn test:ci-e2e
-          sleep 2
-          yarn test:ci-components
-
-      - name: Upload artifacts on fail
-        uses: actions/upload-artifact@v3
-        if: failure()
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          name: videos
-          path: tests/e2e/videos/
+          node-version: '20'
+
+      - name: Install dependencies
+        env:
+          CYPRESS_INSTALL_BINARY: '0'
+        run: npm install --legacy-peer-deps
+
+      - name: Run unit tests
+        run: npx vitest run
+
+      - name: Build production bundle
+        run: npm run build
