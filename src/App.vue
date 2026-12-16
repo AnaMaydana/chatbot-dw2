@@ -1,6 +1,14 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { useHead } from '@vueuse/head'
 import OllamaChatWidget from '@/components/OllamaChatWidget.vue'
+import { useThemeStore } from '@/stores/theme'
+
+const themeStore = useThemeStore()
+
+onMounted(() => {
+  themeStore.initTheme()
+})
 
 useHead({
   title: 'Sitio Vue 3 + Tailwind CSS | Asistente IA Local con Ollama',

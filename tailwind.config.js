@@ -31,4 +31,8 @@ module.exports = {
     }),
     require("daisyui"),
   ],
+  daisyui: {
+    themes: false,
+    base: false,
+  },
 }
