@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { useHead } from '@vueuse/head'
+import OllamaChatWidget from '@/components/OllamaChatWidget.vue'
 
-// https://github.com/vueuse/head
-// you can use this to manipulate the document head in any components,
-// they will be rendered correctly in the html results with vite-ssg
 useHead({
-  title: 'vue3-tailwind3-website-starter',
+  title: 'Sitio Vue 3 + Tailwind CSS | Asistente IA Local con Ollama',
   meta: [
-    { name: 'description', content: 'vue3-tailwind3-website-starter' },
+    {
+      name: 'description',
+      content: 'Integración de inteligencia artificial local con Ollama en Vue 3 y Tailwind CSS — Actividad 5 Diseño Web II',
+    },
   ],
 })
 </script>
 
 <template>
   <router-view />
+  <OllamaChatWidget />
 </template>
