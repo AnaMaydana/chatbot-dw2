@@ -1,0 +1,9 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: actividad5-nginx-8080
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro

@@ -38,15 +38,27 @@ export default defineConfig({
     },
   },
   server: {
-    host: true,
-    port: 3000,
+    host: "0.0.0.0",
+    port: 8080,
+    strictPort: true,
     proxy: {
       "/ollama": {
-        target: "http://localhost:11434",
+        target: "http://127.0.0.1:11434",
         changeOrigin: true,
         rewrite: (p) => p.replace(/^\/ollama/, ""),
+        configure: (proxy) => {
+          proxy.on("proxyReq", (proxyReq) => {
+            proxyReq.removeHeader("origin");
+            proxyReq.removeHeader("referer");
+          });
+        },
       },
     },
+  },
+  preview: {
+    host: "0.0.0.0",
+    port: 8080,
+    strictPort: true,
   },
   test: {
     include: ['tests/unit/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
