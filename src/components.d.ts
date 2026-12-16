@@ -10,6 +10,7 @@ declare module 'vue' {
     HelloWorld: typeof import('./components/HelloWorld.vue')['default']
     MyFooter: typeof import('./components/MyFooter.vue')['default']
     MyHeader: typeof import('./components/MyHeader.vue')['default']
+    OllamaChatWidget: typeof import('./components/OllamaChatWidget.vue')['default']
     README: typeof import('./components/README.md')['default']
   }
 }
