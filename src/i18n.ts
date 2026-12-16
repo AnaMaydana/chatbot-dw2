@@ -1,12 +1,21 @@
 import { createI18n } from 'vue-i18n'
-/*
- * All i18n resources specified in the plugin `include` option can be loaded at once using the import syntax
- */
-import messages from '@intlify/vite-plugin-vue-i18n/messages'
+
+const messages = {
+  es: {
+    intro: {
+      'dynamic-route': 'Demostración de ruta dinámica',
+    },
+  },
+  en: {
+    intro: {
+      'dynamic-route': 'Demo of dynamic route',
+    },
+  },
+}
 
 const i18n = createI18n({
   legacy: false,
-  locale: 'zh-CN',
+  locale: 'es',
   fallbackLocale: 'en',
   messages,
 })

@@ -95,9 +95,9 @@ La integración consume directamente la **API nativa local de Ollama** (sin serv
 2. **Caracteres acentuados en streaming (UTF-8):**
    - *Problema:* Al leer fragmentos binarios de `/api/chat` en tiempo real, caracteres multibyte del español (`á`, `é`, `ñ`, `¿`) pueden dividirse entre dos chunks.
    - *Solución:* Se utilizó `TextDecoder('utf-8')` con `{ stream: true }` y un acumulador de líneas para analizar cada objeto JSON completo sin corromper acentos.
-3. **Dependencias heredadas del starter (Cypress 9 en Node moderno):**
-   - *Problema:* El repositorio base incluye Cypress 9 en `devDependencies`, lo que ralentiza o bloquea `npm install` por conflictos de peer dependencies y descarga del binario de pruebas E2E.
-   - *Solución:* Se instaló con `CYPRESS_INSTALL_BINARY=0 npm install --legacy-peer-deps`, manteniendo intacta la ejecución de Vite y Vue 3 sin errores en consola.
+3. **Compatibilidad de dependencias heredadas del starter (`@intlify/vite-plugin-vue-i18n` y Cypress 9):**
+   - *Problema:* El repositorio base utiliza `@intlify/vite-plugin-vue-i18n@3.3.1`, cuya dependencia transitiva `@intlify/message-compiler` resolvía a una versión ESM-only incompatible con Vite 2 en Node moderno, generando `ERR_PACKAGE_PATH_NOT_EXPORTED`; además Cypress 9 ralentizaba `npm install`.
+   - *Solución:* Se reemplazó el plugin conflictivo cargando los mensajes de idioma directamente en [`src/i18n.ts`](src/i18n.ts) (manteniendo `vue-i18n` totalmente funcional) y se instalaron las dependencias con `CYPRESS_INSTALL_BINARY=0 npm install --legacy-peer-deps`, logrando que `npm run dev` y `npm run build` funcionen sin errores.
 
 ---
 
