@@ -1,6 +1,6 @@
 <template>
   <MyHeader></MyHeader>
-  <main>
+  <main class="flex-1 flex flex-col">
     <router-view />
   </main>
   <MyFooter></MyFooter>

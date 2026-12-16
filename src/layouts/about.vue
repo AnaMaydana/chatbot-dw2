@@ -1,8 +1,6 @@
 <template>
-  <MyHeader>
-    <GithubRibbon></GithubRibbon>
-  </MyHeader>
-  <main>
+  <MyHeader></MyHeader>
+  <main class="flex-1 flex flex-col">
     <router-view />
   </main>
   <MyFooter>
