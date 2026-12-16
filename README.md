@@ -4,7 +4,7 @@ Integración de un asistente virtual flotante conectado a un modelo de lenguaje 
 
 - **Estudiante:** Ana Maribel Maydana Espejo
 - **Materia:** Diseño Web II
-- **Repositorio en GitHub:** https://github.com/AnaMaydana/actividad5-disenoweb2-maydana
+- **Repositorio en GitHub:** https://github.com/AnaMaydana/chatbot-dw2
 
 ---
 
