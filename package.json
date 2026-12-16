@@ -3,12 +3,13 @@
   "private": true,
   "type": "module",
   "author": "lingdu",
-  "description": "One Ollama Chat",
+  "description": "Chatbot Ollama en Español",
   "scripts": {
     "build": "nuxt build",
-    "dev": "nuxt dev",
+    "dev": "nuxt dev --host 172.25.4.236 --port 8080",
     "generate": "nuxt generate",
-    "preview": "nuxt preview",
+    "preview": "nuxt preview --host 172.25.4.236 --port 8080",
+    "start": "HOST=172.25.4.236 PORT=8080 node .output/server/index.mjs",
     "postinstall": "nuxt prepare"
   },
   "dependencies": {

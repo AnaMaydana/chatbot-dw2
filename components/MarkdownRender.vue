@@ -1,5 +1,8 @@
 <template>
-  <div v-html="parsedContent"></div>
+  <div
+    class="markdown-body prose prose-slate prose-sm sm:prose-base max-w-none break-words"
+    v-html="parsedContent"
+  ></div>
 </template>
 
 <script setup lang="ts">
@@ -25,14 +28,9 @@ const props = defineProps({
 });
 
 const parsedContent = computed(() => {
-  if(props.content){
-    return marked.parse(props.content);
+  if (props.content) {
+    return marked.parse(props.content) as string;
   }
+  return "";
 });
 </script>
-
-<style module>
-code {
-  @apply rounded-lg my-2;
-}
-</style>

@@ -1,27 +1,65 @@
-import ollama from "ollama";
+import { Ollama } from "ollama";
+
+const SPANISH_SYSTEM_PROMPT = {
+  role: "system",
+  content:
+    "Eres un asistente virtual útil y amable. Responde siempre en español de forma clara y bien estructurada, a menos que el usuario pida otro idioma.",
+};
 
 export default eventHandler(async (event) => {
-  const chatContextString = await readBody(event);
+  const config = useRuntimeConfig(event);
+  const host = config.ollamaHost || "http://127.0.0.1:11434";
+  const ollama = new Ollama({ host });
+
+  const body = await readBody(event);
   const query = getQuery(event);
 
-  const messages = JSON.parse(chatContextString);
+  const parsedMessages =
+    typeof body === "string" ? JSON.parse(body) : body;
 
-  const response = await ollama.chat({
-    model: query["model"]?.toString() ?? "llama2:latest",
-    messages: messages,
-    stream: true,
-  });
+  const messages = Array.isArray(parsedMessages)
+    ? parsedMessages.some((m) => m.role === "system")
+      ? parsedMessages
+      : [SPANISH_SYSTEM_PROMPT, ...parsedMessages]
+    : [SPANISH_SYSTEM_PROMPT];
 
-  const stream = new ReadableStream({
-    async pull(controller) {
-      const { value, done } = await response.next();
-      if (done) {
-        controller.close();
-      } else {
-        controller.enqueue(value.message.content);
-      }
-    },
-  });
+  const model = query["model"]?.toString();
+  if (!model) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: "Debes seleccionar un modelo antes de enviar un mensaje.",
+    });
+  }
 
-  return sendStream(event, stream);
+  try {
+    const response = await ollama.chat({
+      model,
+      messages,
+      stream: true,
+    });
+
+    const stream = new ReadableStream({
+      async pull(controller) {
+        try {
+          const { value, done } = await response.next();
+          if (done) {
+            controller.close();
+          } else if (value?.message?.content) {
+            controller.enqueue(value.message.content);
+          }
+        } catch (streamErr) {
+          controller.error(streamErr);
+        }
+      },
+    });
+
+    return sendStream(event, stream);
+  } catch (err: any) {
+    throw createError({
+      statusCode: 502,
+      statusMessage:
+        err?.message ||
+        `Error al comunicarse con Ollama (${host}). Verifica que el modelo esté disponible.`,
+    });
+  }
 });

@@ -2,14 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
-.box {
-    @apply border p-3 rounded-lg shadow-sm;
+html,
+body,
+#__nuxt {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
 }
 
-.model-label{
-    @apply inline-flex items-center gap-x-1.5 rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-600;
+.model-label {
+  @apply inline-flex items-center gap-x-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600;
 }
 
-.model-label-description{
-    @apply inline-flex items-center gap-x-1.5 rounded-md bg-blue-100 px-2 py-1 text-xs font-medium text-blue-700
+.model-label-description {
+  @apply inline-flex items-center gap-x-1.5 rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700;
+}
+
+/* Ensure code blocks scroll cleanly on small screens */
+.markdown-body pre {
+  @apply overflow-x-auto rounded-xl p-3 my-2 text-xs sm:text-sm;
+}
+
+.markdown-body pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+
+.markdown-body :not(pre) > code {
+  @apply rounded bg-slate-200/80 px-1.5 py-0.5 text-xs sm:text-sm font-mono text-slate-800;
+}
+
+.markdown-body p:last-child {
+  @apply mb-0;
 }
